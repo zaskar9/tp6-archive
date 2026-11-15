@@ -17,5 +17,10 @@ MENUOBJ.PAS  unit MenuObj  (Mar 1994)  menus on top of MyUtil
 MUSIK.PAS    unit Musik    (Feb 1993)  PC speaker notes: Ton, Pause
 MUSIK2.PAS   unit Musik    (Dec 1993)  newer version of the same unit
 
+OLD\  MYUTIL.PAS of 16 Dec 1993 (eight lines older than the Feb 1994
+      unit, from the floppy images of 2026) and MYOBJECT.PAS, the
+      editor backup that preceded the Aug 1993 unit, undeleted from
+      the MENUE floppy (83 lines differ; no date survived).
+
 Used by: COMPOSER, DRAW, FORMEL, MENUE, MGCCDOC, MYTUTOR, PCGRADES,
 SPORTTAG, SPIELE (TIC, MUEHLE), GRAFIK (many), SNDBLS (SBTEST).

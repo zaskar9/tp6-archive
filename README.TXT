@@ -55,8 +55,9 @@ The former folders COMPILED (compiled programs) and DEMO were
 dissolved; their files now sit in the project folders.
 
 Older or alternative versions of a program are kept in an OLD
-subfolder of the project (ENGTRAIN\OLD, FORMEL\OLD, HWTEST\OLD,
-MASTER\OLD, PCGRADES\OLD, SNDBLS\OLD).
+subfolder of the project (ENGTRAIN\OLD, FORMEL\OLD, GRAFIK\OLD,
+HWTEST\OLD, MASTER\OLD, PCGRADES\OLD, PCXTOOLS\OLD, SNDBLS\OLD,
+UNITS\OLD).
 
 PROGRAMS WITHOUT SOURCE
 -----------------------
@@ -84,6 +85,19 @@ See the README.TXT of MASTER, ASTRO, OBERFL, TOOLS and HWTEST.
 Two turned out to be builds of existing sources under another
 name: INSTALL2.EXE is INSTALL.PAS without the splash picture, and
 SNDBLS\HOOK.EXE is INTERRPT.PAS (recompiled, it is byte-identical).
+
+FLOPPY IMAGES (2026)
+--------------------
+In November 2026 the ten floppies this archive was copied from were
+imaged with a Greaseweazle. Of the 624 live files on them, 609 are
+byte-identical to files here. The rest and the undeleted files added
+these: MYUTIL.PAS of Dec 1993 and MYOBJECT (UNITS\OLD), PCX_PAS.PAS
+of Dec 1993 and LOGO (PCXTOOLS\OLD), SINUS (GRAFIK\OLD), ENGLISH1
+(ENGTRAIN\OLD), the grade program of July 1993 (PCGRADES\OLD\JUL93)
+and the IDE configuration of Aug 1993 (SONSTIGE). Undeleted files
+have no reliable date; most other undeleted entries on the disks
+had their clusters reused and were not kept. No lost source of the
+reconstructed programs was on the disks.
 
 DATING NOTES
 ------------

@@ -21,3 +21,5 @@ OLD\  the first version of the grade program (May/June 1993):
       DATSEARC.INC, FILEINIT.INC, INFORMAT.INC and .NOT files,
       plus the ancestors ZEUGNIS.PAS and NOTEN.PAS (late 1992)
       and an older KLASSE.EXE.
+OLD\JUL93\  the grade program as of 1 July 1993, undeleted from a
+      floppy image in 2026; see the README.TXT there.

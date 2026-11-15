@@ -13,3 +13,5 @@ Signet/logo:        SIGNET.PAS, SIGNET1.PAS, SIGNET.EXE (Apr 1994,
                     large, with a bitmap compiled in)
 Small tests:        GRTEST (uses unit PIC1.PAS), TEST1, TEST2
 .BAK files are editor backups of the file with the same name.
+OLD\SINUS.PAS  an earlier SINUS.PAS (72 lines differ), undeleted from
+               a floppy image in 2026; no date survived.

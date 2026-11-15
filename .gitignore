@@ -31,6 +31,8 @@
 *.TPL
 *.TPH
 TURBO.*
+!/SONSTIGE/TURBO.TP
+!/SONSTIGE/TURBO.DSK
 
 # --- Third-party software found among the sources ---------------------
 # MS-DOS system file and mouse driver
