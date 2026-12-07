@@ -11,7 +11,7 @@ Begin Line(x,y,x,y+300);
       Line(x+201,y+300,x+201,y);
       Line(x+203,y+302,x+203,y);
       Line(x+203,y,x+201,y);
-      {w:=0;
+      w:=0;
       Repeat
             Line(x+20+w,y,x+20+w,y+300);
             Inc(w,20);
@@ -20,5 +20,5 @@ Begin Line(x,y,x,y+300);
       Repeat
             Line(x,y+w,x+200,y+w);
             Inc(w,20);
-      Until w>300;}
+      Until w>300;
 End;
