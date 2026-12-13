@@ -1,19 +1,28 @@
-Procedure Tastenabfrage;
+Procedure TastenAbfrage(VAR Bewegt : Boolean);
 Var Rotation : Integer;
 Begin
+    Bewegt:=False;
     If Keypressed Then Begin
         Taste:=Readkey;
-        If Upcase(taste)='S' Then
-            If Musik Then Begin Musik_Aus; Musik:=false; End
-                     Else Begin Musik_Ein; Musik:=True;  End;
-        If (taste=#75) And Passt(ElementName[Nr],XElm-1,YElm) Then
-            DEC(XElm);
-        If (taste=#77) And Passt(ElementName[Nr],XElm+1,YElm) Then
-            INC(XElm);
-        If (taste=' ') Then Begin
-            Rotation:=Nr Mod 4 + 1;
-            If Passt(ElementName[Rotation],XElm,YElm) Then Nr:=Rotation;
+        Case Taste Of
+            #75: If Passt(ElementName[Nr],XElm-1,YElm) Then Begin
+                     DEC(XElm);
+                     Bewegt:=True;
+                 End;
+            #77: If Passt(ElementName[Nr],XElm+1,YElm) Then Begin
+                     INC(XElm);
+                     Bewegt:=True;
+                 End;
+            ' ': Begin
+                     Rotation:=Nr Mod 4 + 1;
+                     If Passt(ElementName[Rotation],XElm,YElm) Then Begin
+                         Nr:=Rotation;
+                         Bewegt:=True;
+                     End;
+                 End;
+            'r', 'R': Raster:=not Raster;
+            's', 'S': MusikUmschalten(Musik);
+            #27, 'q', 'Q': GameOver:=True;
         End;
-        Taste:='0';
     End;
 End;
