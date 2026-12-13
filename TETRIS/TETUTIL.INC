@@ -1,7 +1,7 @@
 { Initialisiert die globalen Variablen fuer das Spielfeld, die TETRIS      }
 { Elemente und den Spielzustand.                                           }
 Procedure Init;
-Var x, y : Integer;
+Var x, y, gm, gd : Integer;
 Begin
     { Markiere alle Felder im Spielfeld als frei. }
     For x:=1 to Spalten Do
@@ -21,23 +21,33 @@ Begin
     J[1]:=('21221323');J[2]:=('11122232');J[3]:=('11211213');J[4]:=('11213132');
 
     { Initialisiere das Abspielen der Musik. }
-    Musik:=False; Tl:=0; MI:=0;
+    Musik:=False; TonLen:=0; MusikIdx:=0;
 
     { Initialisiere den Spielzustand. }
     GameOver:=False; Platziert:=False; Bewegt:=False; Raster:=False;
-    Points:=0; Lines:=0; Level:=1;
+    Lines:=0; Points:=0; Level:=1;
 
     { Initialisiere die graphische Umgebung. }
     DetectGraph(gd, gm);
     InitGraph(gd, gm, 'C:\TP\BGI');
+End;
 
-    { Lade die Graphiken: Kuppel, TETRIS-Schriftzug, Punktetabelle, }
-    { Game-Over-Schriftzug und Copyright.                           }
-    ReadGraphFile('KUPPEL.PRW',Kuppel,GrKup);
-    ReadGraphFile('TETRIS.PRW',Tetris,GrTet);
-    ReadGraphFile('SCORE.PRW',Score,GrSco);
-    ReadGraphFile('GAMEOVER.PRW',Gameov,GrGam);
-    ReadGraphFile('COPY.PRW',Copyr,GrCopy);
+{ Waehlt ein zufaelliges TETRIS-Element aus und setzt die drei Variabeln.  }
+Procedure ElementWaehlen(VAR Element : TElement;
+                         VAR Color : Word;
+                         VAR Punkte : Integer);
+Var Zahl : Integer;
+Begin
+    Zahl:=Random(7)+1;
+    Case Zahl Of
+        1 : Begin Element:=W; Color:=Lightgray;  Punkte:=10; End;
+        2 : Begin Element:=S; Color:=Cyan;       Punkte:=15; End;
+        3 : Begin Element:=Z; Color:=Blue;       Punkte:=15; End;
+        4 : begin Element:=B; Color:=Red;        Punkte:=17; End;
+        5 : Begin Element:=T; Color:=Darkgray;   Punkte:=12; End;
+        6 : Begin Element:=L; Color:=Lightgreen; Punkte:=13; End;
+        7 : Begin Element:=J; Color:=Green;      Punkte:=13; End;
+    End;
 End;
 
 { Verwandelt die Koordinaten eines TETRIS-Elements in Listen von x- und    }
@@ -77,6 +87,37 @@ Var PosX, PosY : TPosition;
 Begin
     ElementZuPos(Element,X,Y,PosX,PosY);
     Passt:=TestePos(PosX,PosY);
+End;
+
+{ Fuehrt eine Tastenabfrage durch und veraendert den globalen Spielzustand }
+{ entsprechend, falls der ausgewaehlte Befehl zulaessig ist.               }
+Procedure TastenAbfrage(VAR Bewegt : Boolean);
+Var Rotation : Integer;
+Begin
+    Bewegt:=False;
+    If Keypressed Then Begin
+        Taste:=Readkey;
+        Case Taste Of
+            #75: If Passt(ElementName[Nr],XElm-1,YElm) Then Begin
+                     DEC(XElm);
+                     Bewegt:=True;
+                 End;
+            #77: If Passt(ElementName[Nr],XElm+1,YElm) Then Begin
+                     INC(XElm);
+                     Bewegt:=True;
+                 End;
+            ' ': Begin
+                     Rotation:=Nr Mod 4 + 1;
+                     If Passt(ElementName[Rotation],XElm,YElm) Then Begin
+                         Nr:=Rotation;
+                         Bewegt:=True;
+                     End;
+                 End;
+            'r', 'R': Raster:=not Raster;
+            's', 'S': MusikUmschalten(Musik);
+            #27, 'q', 'Q': GameOver:=True;
+        End;
+    End;
 End;
 
 { Platziert das TETRIS-Element an der gegebenen (x,y)-Position.            }

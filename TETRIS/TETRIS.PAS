@@ -3,50 +3,47 @@
 Program ProfessionalTetris;
 Uses Dos, Crt, Graph;
 
-Const fl=135;
-      f : Array[0..135] of Word=
-      (659,1000,587,1000,494,500,523,500,587,1000,523,500,494,500,440,500,329,
-       500,440,500,523,500,659,1000,587,500,523,500,494,750,523,250,587,500,
-       659,500,523,500,440,500,25000,56,440,1000,25000,250,587,500,699,250,880,500,
-       784,250,699,250,659,750,523,250,659,500,587,250,523,250,494,750,523,250,
-       587,500,659,500,523,500,440,500,25000,56,440,1000,25000,56,440,2000,415,2000,
-       440,1000,523,1000,659,1000,329,1000,25000,250,587,500,699,250,880,500,784,
-       250,699,250,659,750,523,250,659,500,587,250,523,250,494,750,523,250,587,
-       500,659,500,523,500,440,500,25000,56,440,250,25000,250);
-      FeldX=100;
-      FeldY=125;
-      ZelleW=20;
-      Spalten=10;
-      Zeilen=15;
+Const
+    MusikLen=135;
+    { TETRIS-Melodie als (Ton in Hz, Laenge in ms)-Paare }
+    Korobeiniki : Array[0..MusikLen] of Word=(659,1000,587,1000,494,500,
+        523,500,587,1000,523,500,494,500,440,500,329,500,440,500,523,500,
+        659,1000,587,500,523,500,494,750,523,250,587,500,659,500,523,500,
+        440,500,25000,56,440,1000,25000,250,587,500,699,250,880,500,784,250,
+        699,250,659,750,523,250,659,500,587,250,523,250,494,750,523,250,
+        587,500,659,500,523,500,440,500,25000,56,440,1000,25000,56,440,2000,
+        415,2000,440,1000,523,1000,659,1000,329,1000,25000,250,587,500,
+        699,250,880,500,784,250,699,250,659,750,523,250,659,500,587,250,
+        523,250,494,750,523,250,587,500,659,500,523,500,440,500,25000,56,
+        440,250,25000,250);
+    { Dimensionen des Spielfeldes }
+    Spalten=10; Zeilen=15;
+    { X- und Y-Koordinate des Spielfeldes in Pixeln }
+    FeldX=100; FeldY=125;
+    { Pixel-Breite (und Hoehe) der Zellen des Spielfelds }
+    ZelleW=20;
 
-Type TPosition = Array[1..4] of Integer;
-     TElement = Array[1..4] of String[8];
-     TSpielfeld = Array[1..Spalten,1..Zeilen] of Boolean;
+Type
+    TPosition = Array[1..4] of Integer;
+    TElement = Array[1..4] of String[8];
+    TSpielfeld = Array[1..Spalten,1..Zeilen] of Boolean;
 
-Var tl, gd, gm, Zahl, I, R,
+Var TonLen, MusikIdx,
     XElm, YElm, Nr, OldX, OldY, OldNr,
-    Punkte, Points, Lines, Level                          : Integer;
-    Kuppel, Tetris, Score, Gameov, Copyr, HGrund          : Pointer;
-    GrCopy,GrKup,GrTet,GrSco,Grgam,farbe,Mi,GrGrund       : Word;
+    Punkte, Lines, Points, Level                          : Integer;
+    pGameover                                             : Pointer;
+    grGameover, Farbe                                     : Word;
     Spielfeld                                             : TSpielfeld;
     W, Z, S, B, T, L, J, ElementName                      : TElement;
     Taste                                                 : Char;
     GameOver, Platziert, Bewegt, Musik, Raster            : Boolean;
-    Hstr, PoiStr, LiStr, LeStr                            : String;
     IntSave                                               : Procedure;
     Tick                                                  : LongInt;
 
 {$I PCXGRAPH.INC}
-{$I TETRBUGS.INC}
-{$I TETRUTIL.INC}
-{$I TETCOPYR.INC}
-{$I TETRISCR.INC}
-{$I TETRFELD.INC}
-{$I TEZUFALL.INC}
-{$I TETMUSIK.INC}
-{$I TETTASTE.INC}
-{$I TETRDRAW.INC}
-{$I TETPOINT.INC}
+{$I TETMUSIC.INC}
+{$I TETUTIL.INC}
+{$I TETDRAW.INC}
 
 Function GetDosTicks: LongInt;
 Begin
@@ -66,7 +63,7 @@ Begin
         Platziert:=False;
         { Tastaturbuffer leeren. }
         While Keypressed Do Taste:=ReadKey;
-        PunkteGeben;
+        PunkteGeben(Lines,Points,Level);
         Repeat
             Tick:=GetDosTicks;
             { Spielfeld zeichnen. }
@@ -101,9 +98,12 @@ Begin
         Until Platziert Or GameOver;
         Inc(Points,Punkte);
     Until GameOver;
-    PutImage(340,300,Gameov^,0);
-    Freemem(Gameov,GrGam);
+    { Game-Over-Graphik anzeigen. }
+    ReadGraphFile('GAMEOVER.PRW',pGameover,grGameover);
+    PutImage(340,300,pGameover^,0);
+    Freemem(pGameover,grGameover);
     Repeat Until KeyPressed;
+    { Musik und Graphikanzeige ausschalten. }
     If Musik Then MusikUmschalten(Musik);
     CloseGraph;
 End.
