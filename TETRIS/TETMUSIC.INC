@@ -6,7 +6,7 @@ Begin
         If TonLen<=0 Then Begin
             Sound(Korobeiniki[MusikIdx]);
             TonLen:=Korobeiniki[MusikIdx+1];
-            INC(MusikIdx);
+            INC(MusikIdx,2);
         End
         Else Dec(TonLen,224);
     End

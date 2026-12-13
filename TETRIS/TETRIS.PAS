@@ -38,7 +38,7 @@ Var TonLen, MusikIdx,
     Taste                                                 : Char;
     GameOver, Platziert, Bewegt, Musik, Raster            : Boolean;
     IntSave                                               : Procedure;
-    Tick                                                  : LongInt;
+    Start, Ticks                                          : LongInt;
 
 {$I PCXGRAPH.INC}
 {$I TETMUSIC.INC}
@@ -65,7 +65,7 @@ Begin
         While Keypressed Do Taste:=ReadKey;
         PunkteGeben(Lines,Points,Level);
         Repeat
-            Tick:=GetDosTicks;
+            Start:=GetDosTicks;
             { Spielfeld zeichnen. }
             TetrisFeld(Raster);
             { Element zeichnen. }
@@ -82,7 +82,8 @@ Begin
                     OldX:=XElm; OldNr:=Nr;
                 End;
                 Delay(10);
-            Until GetDosTicks-Tick>10;
+                Ticks:=GetDosTicks-Start;
+            Until (Ticks>10) Or (Ticks<0);
             OldY:=YElm;
             INC(YElm);
             If Passt(ElementName[Nr],XElm,YElm) Then
